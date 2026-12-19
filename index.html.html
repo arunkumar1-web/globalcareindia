@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlobalCare India | International Patient Healthcare & Medical Travel Platform</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease, opacity 0.28s ease;
+      opacity: 0;
+    }
+    .accordion-item.open .accordion-content {
+      max-height: 450px;
+      opacity: 1;
+    }
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+    .accordion-chevron {
+      transition: transform 0.25s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #0d9488;
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-100 selection:text-slate-900">
+
+  <!-- Dismissible Emergency Disclaimer Banner (Dynamic by Origin Country) -->
+  <div id="emergencyBanner" class="bg-slate-900 text-slate-200 text-xs sm:text-sm py-2.5 px-4 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex items-start sm:items-center justify-between gap-3">
+      <div class="flex items-start sm:items-center gap-2.5">
+        <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5 sm:mt-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+        </svg>
+        <p id="emergencyBannerText" class="leading-snug">
+          <strong class="text-white font-semibold">Emergency Disclaimer:</strong> GlobalCare India is a planned healthcare facilitation &amp; coordination service—not emergency care or a clinic. For urgent medical emergencies in the United Kingdom, call <strong class="text-amber-300">999</strong> immediately. Do not use enquiry queues for emergencies.
+        </p>
+      </div>
+      <button type="button" onclick="document.getElementById('emergencyBanner').classList.add('hidden')" aria-label="Dismiss emergency notice" class="text-slate-400 hover:text-white transition p-1 rounded shrink-0">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Sticky Responsive Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-[72px] gap-2">
+        <!-- Brand Logo -->
+        <a href="#home" onclick="switchView('public')" class="flex items-center gap-2.5 group shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-teal-600 flex items-center justify-center text-white shadow-sm group-hover:bg-teal-700 transition">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block text-base sm:text-lg font-bold tracking-tight text-slate-900">GlobalCare <span class="text-teal-600">India</span></span>
+            <span class="hidden md:block text-[10px] font-medium uppercase tracking-wider text-slate-500">International Medical Coordination</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav id="publicNavLinks" class="hidden xl:flex items-center gap-6 text-sm font-medium text-slate-600">
+          <a href="#how-it-works" class="hover:text-teal-600 transition">How It Works</a>
+          <a href="#treatments" class="hover:text-teal-600 transition">Treatments</a>
+          <a href="#hospitals" class="hover:text-teal-600 transition">Hospitals</a>
+          <a href="#cost-estimator" class="hover:text-teal-600 transition">Cost Estimator</a>
+          <a href="#faqs" class="hover:text-teal-600 transition">FAQs</a>
+        </nav>
+
+        <!-- Right Controls: Country Switcher + Admin Portal Toggle + Mobile Menu -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <!-- Origin Country / Currency Selector -->
+          <div class="relative flex items-center">
+            <label for="globalCountrySelect" class="sr-only">Origin Country</label>
+            <select id="globalCountrySelect" onchange="handleGlobalCountryChange(this.value)" class="rounded-lg border border-slate-300 bg-slate-50 hover:bg-white text-slate-800 text-xs sm:text-sm font-semibold px-2.5 sm:px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500/40 focus:border-teal-600 cursor-pointer">
+              <option value="UK">🇬🇧 UK (GBP £)</option>
+              <option value="US">🇺🇸 US (USD $)</option>
+              <option value="UAE">🇦🇪 UAE (AED)</option>
+              <option value="CA">🇨🇦 Canada (CAD C$)</option>
+              <option value="AU">🇦🇺 Australia (AUD A$)</option>
+              <option value="EU">🇪🇺 Europe (EUR €)</option>
+            </select>
+          </div>
+
+          <!-- Admin Portal Toggle Button -->
+          <button type="button" id="adminToggleBtn" onclick="togglePortalView()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-300 text-slate-700 bg-white hover:bg-slate-50 hover:border-slate-400 transition shrink-0">
+            <svg class="w-4 h-4 text-teal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+            <span id="adminToggleText">Admin Portal</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button type="button" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="xl:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenu" class="hidden xl:hidden pb-4 pt-2 border-t border-slate-100 space-y-1 text-sm font-medium text-slate-700">
+        <a href="#how-it-works" onclick="closeMobileMenu(); switchView('public')" class="block px-3 py-2 rounded-lg hover:bg-slate-50">How It Works</a>
+        <a href="#treatments" onclick="closeMobileMenu(); switchView('public')" class="block px-3 py-2 rounded-lg hover:bg-slate-50">Treatments</a>
+        <a href="#hospitals" onclick="closeMobileMenu(); switchView('public')" class="block px-3 py-2 rounded-lg hover:bg-slate-50">Hospitals</a>
+        <a href="#cost-estimator" onclick="closeMobileMenu(); switchView('public')" class="block px-3 py-2 rounded-lg hover:bg-slate-50">Cost Estimator</a>
+        <a href="#faqs" onclick="closeMobileMenu(); switchView('public')" class="block px-3 py-2 rounded-lg hover:bg-slate-50">FAQs</a>
+        <button type="button" onclick="closeMobileMenu(); openEnquiryModal()" class="w-full mt-2 px-4 py-2.5 rounded-lg bg-teal-600 text-white font-semibold text-center">
+          Start Patient Enquiry
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- PUBLIC WEBSITE VIEW                                       -->
+  <!-- ========================================================= -->
+  <main id="publicView" class="block">
+
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="relative overflow-hidden bg-white border-b border-slate-200/80">
+      <div class="absolute inset-0 bg-[radial-gradient(#0d9488_1px,transparent_1px)] [background-size:28px_28px] opacity-[0.04] pointer-events-none"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-50 border border-teal-200/80 text-teal-700 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              Prototype v1.0 &bull; Serving <span id="heroMarketLabel">United Kingdom</span> &amp; Global Markets
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight text-slate-900 leading-[1.12]">
+              Trusted International Healthcare Coordination in <span class="text-teal-600">India</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+              GlobalCare India is a <strong>healthcare facilitation and coordination service</strong>—not a clinic or diagnosis provider. We help patients from high-cost healthcare markets explore treatment options with partner Indian hospitals, obtain formal hospital quotations, and coordinate travel logistics with clear consent at every step.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <button type="button" onclick="openEnquiryModal()" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-teal-600 text-white font-semibold shadow-md shadow-teal-600/20 hover:bg-teal-700 transition text-sm sm:text-base">
+                Start Patient Enquiry
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </button>
+              <a href="#cost-estimator" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white border border-slate-300 text-slate-800 font-semibold hover:bg-slate-50 transition text-sm sm:text-base">
+                Estimate Indicative Cost
+              </a>
+            </div>
+
+            <!-- Trust Pillars -->
+            <div class="grid sm:grid-cols-3 gap-4 pt-6 border-t border-slate-200/80">
+              <div class="flex items-start gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-bold text-slate-900">Explicit Consent First</p>
+                  <p class="text-xs text-slate-500 mt-0.5">Separate permission per hospital</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-bold text-slate-900">Quotes vs. Estimates</p>
+                  <p class="text-xs text-slate-500 mt-0.5">Clear separation &amp; validity dates</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-bold text-slate-900">6 High-Cost Markets</p>
+                  <p class="text-xs text-slate-500 mt-0.5">UK, US, UAE, CA, AU &amp; EU</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Visual Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-lg shadow-slate-200/50">
+              <div class="flex items-center justify-between mb-5">
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Service Scope Summary</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[11px] font-semibold text-slate-600">Roadmap v1.0</span>
+              </div>
+              <div class="space-y-3">
+                <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between">
+                  <div>
+                    <p class="text-sm font-semibold text-slate-900">Origin Market Active</p>
+                    <p id="heroCardOrigin" class="text-xs text-slate-500">United Kingdom (GBP £)</p>
+                  </div>
+                  <span class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg">Synced</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between">
+                  <div>
+                    <p class="text-sm font-semibold text-slate-900">Clinical Decisions</p>
+                    <p class="text-xs text-slate-500">Handled solely by qualified hospitals</p>
+                  </div>
+                  <span class="text-xs font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">Clinician-Led</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-900 text-white flex items-center justify-between">
+                  <div>
+                    <p class="text-sm font-semibold">Privacy &amp; Compliance</p>
+                    <p class="text-xs text-slate-300">DPDP, UK GDPR &amp; cross-border review</p>
+                  </div>
+                  <span class="text-xs font-semibold text-emerald-300 bg-emerald-950/80 border border-emerald-700/50 px-2.5 py-1 rounded-lg">Consent Gate</span>
+                </div>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-5 leading-relaxed">
+                This application is an interactive planning prototype using dummy data only. No real patient health data should be submitted.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 5-STEP OPERATING WORKFLOW -->
+    <section id="how-it-works" class="py-16 sm:py-20 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-600">How It Works</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">5-Step Operating Workflow</h2>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base">
+            From your initial enquiry through hospital-confirmed quotations and travel coordination.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:border-teal-300 transition">
+            <div class="w-9 h-9 rounded-xl bg-teal-600 text-white font-bold text-sm flex items-center justify-center mb-4">1</div>
+            <h3 class="font-bold text-slate-900 text-sm mb-2">Enquiry</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Submit contact details, treatment need, urgency, and optional reports through our progressive form.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:border-teal-300 transition">
+            <div class="w-9 h-9 rounded-xl bg-teal-600 text-white font-bold text-sm flex items-center justify-center mb-4">2</div>
+            <h3 class="font-bold text-slate-900 text-sm mb-2">Triage &amp; Consent</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Coordinators verify completeness and confirm separate consent before sharing any records.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:border-teal-300 transition">
+            <div class="w-9 h-9 rounded-xl bg-teal-600 text-white font-bold text-sm flex items-center justify-center mb-4">3</div>
+            <h3 class="font-bold text-slate-900 text-sm mb-2">Hospital Referral</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Only necessary records are sent to suitable Indian partner hospitals through approved secure channels.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:border-teal-300 transition">
+            <div class="w-9 h-9 rounded-xl bg-teal-600 text-white font-bold text-sm flex items-center justify-center mb-4">4</div>
+            <h3 class="font-bold text-slate-900 text-sm mb-2">Medical Opinion &amp; Quotation</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Hospitals issue a clinical opinion and formal quote with currency, inclusions, exclusions, and validity.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:border-teal-300 transition sm:col-span-2 lg:col-span-1">
+            <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-bold text-sm flex items-center justify-center mb-4">5</div>
+            <h3 class="font-bold text-slate-900 text-sm mb-2">Travel &amp; Follow-up</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Coordinate visa guidance, airport transfers, accommodation, interpreters, and post-treatment records.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TREATMENTS SECTION -->
+    <section id="treatments" class="py-16 sm:py-20 bg-white border-y border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Specialties</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Core Treatment Categories</h2>
+            <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl">
+              Plain-language descriptions to guide your enquiry. Diagnosis and treatment suitability are always decided by qualified clinicians.
+            </p>
+          </div>
+        </div>
+
+        <div id="treatmentsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PARTNER HOSPITALS SECTION -->
+    <section id="hospitals" class="py-16 sm:py-20 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Partner Network</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Illustrative Partner Hospitals</h2>
+            <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl">
+              Per roadmap compliance rules, no hospital is presented as verified without documented evidence and verification date. The profiles below are illustrative placeholders.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold shrink-0">
+            Verification Pending &bull; Placeholder Data
+          </span>
+        </div>
+
+        <div id="hospitalsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE [COUNTRY] vs INDIA COST ESTIMATOR -->
+    <section id="cost-estimator" class="py-16 sm:py-20 bg-white border-y border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Indicative Budget Planner</span>
+          <h2 id="estimatorHeading" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">United Kingdom vs India Cost Estimator</h2>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base">
+            Indicative planning bands covering hospital care, tests, medicines, flights, visa, accommodation, local transport, and recovery stay.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Controls -->
+          <div class="lg:col-span-5 bg-slate-50 rounded-2xl border border-slate-200 p-6 space-y-6">
+            <div>
+              <label for="estTreatment" class="block text-sm font-semibold text-slate-900 mb-2">Treatment Category</label>
+              <select id="estTreatment" onchange="updateCostEstimator()" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500/40 focus:border-teal-600">
+                <option value="Cardiology">Cardiology (e.g., CABG / Bypass)</option>
+                <option value="Orthopaedics" selected>Orthopaedics (Knee Replacement)</option>
+                <option value="Oncology">Oncology (Evaluation &amp; Care Band)</option>
+                <option value="Neurology">Neurology (Spine / Neuro Eval)</option>
+                <option value="Fertility">Fertility (Single IVF Cycle)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-slate-900 mb-2">Hospital Tier</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-tier="standard" onclick="selectTier('standard')" class="tier-btn px-3 py-2.5 rounded-xl border text-xs font-semibold transition">Standard</button>
+                <button type="button" data-tier="premium" onclick="selectTier('premium')" class="tier-btn px-3 py-2.5 rounded-xl border text-xs font-semibold transition bg-teal-600 text-white border-teal-600">Premium</button>
+                <button type="button" data-tier="quaternary" onclick="selectTier('quaternary')" class="tier-btn px-3 py-2.5 rounded-xl border text-xs font-semibold transition">Quaternary</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label for="estTravelers" class="text-sm font-semibold text-slate-900">Accompanying Travelers</label>
+                <span id="estTravelersLabel" class="text-sm font-bold text-teal-600">1 Companion</span>
+              </div>
+              <input id="estTravelers" type="range" min="0" max="3" step="1" value="1" oninput="updateCostEstimator()" class="w-full accent-teal-600 bg-slate-200 rounded-lg h-2 cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                <span>0 (Solo)</span>
+                <span>1</span>
+                <span>2</span>
+                <span>3</span>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-200 space-y-2 text-xs text-slate-600">
+              <p><strong>Included assumptions:</strong> Hospital package, diagnostic tests, initial medicines, return flights buffer, medical visa, accommodation, local transport, and recovery stay.</p>
+              <p id="fxTimestampNote" class="text-[11px] text-slate-500 font-medium">Exchange rate baseline: £1 ≈ ₹108 INR (illustrative snapshot, updated 19 Dec 2026).</p>
+            </div>
+          </div>
+
+          <!-- Results -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5">
+                <div class="flex items-center justify-between mb-2">
+                  <span id="originBenchmarkLabel" class="text-xs font-bold uppercase tracking-wider text-slate-500">UK Self-Pay Benchmark</span>
+                  <span id="originCurrencyBadge" class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-700">GBP</span>
+                </div>
+                <p id="estOriginRange" class="text-2xl font-extrabold text-slate-800">£14,000 – £21,000</p>
+                <p class="text-xs text-slate-500 mt-1">Illustrative domestic private-care reference band.</p>
+              </div>
+
+              <div class="bg-teal-50 rounded-2xl border border-teal-200 p-5">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-teal-700">India Indicative Total</span>
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded bg-white text-teal-700 border border-teal-200">Estimated</span>
+                </div>
+                <p id="estIndiaMidOrigin" class="text-2xl font-extrabold text-slate-900">£5,800</p>
+                <p id="estIndiaMidInr" class="text-sm font-semibold text-teal-700 mt-0.5">≈ ₹6,26,400 INR</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <h3 class="text-sm font-bold text-slate-900">Low / Indicative / High Planning Band</h3>
+                <span class="text-[11px] font-semibold text-slate-500">Estimates only &bull; Not confirmed quotes</span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3 text-center">
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Low</p>
+                  <p id="estLowOrigin" class="text-lg font-bold text-slate-900 mt-1">£4,950</p>
+                  <p id="estLowInr" class="text-[11px] text-slate-500">₹5,34,600</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-teal-600 text-white shadow-sm">
+                  <p class="text-[11px] font-semibold uppercase tracking-wider text-teal-100">Indicative</p>
+                  <p id="estMidOrigin" class="text-lg font-bold mt-1">£5,800</p>
+                  <p id="estMidInr" class="text-[11px] text-teal-100">₹6,26,400</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">High</p>
+                  <p id="estHighOrigin" class="text-lg font-bold text-slate-900 mt-1">£6,850</p>
+                  <p id="estHighInr" class="text-[11px] text-slate-500">₹7,39,800</p>
+                </div>
+              </div>
+
+              <div class="mt-5 p-3.5 rounded-xl bg-amber-50 border border-amber-200/80 flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                </svg>
+                <p class="text-xs text-amber-900 leading-relaxed">
+                  <strong>Important Disclaimer:</strong> These figures are <strong>NOT confirmed clinical quotations</strong> and carry no promise of fixed total costs. Final pricing is issued directly by qualified Indian hospitals after clinical review of your medical records.
+                </p>
+              </div>
+
+              <div class="mt-5 flex justify-end">
+                <button type="button" onclick="openEnquiryFromEstimator()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition">
+                  Request Hospital-Confirmed Quote
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ ACCORDION SECTION -->
+    <section id="faqs" class="py-16 sm:py-20 bg-slate-50">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-600">FAQs</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Frequently Asked Questions</h2>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base">
+            Clear answers on consent, privacy, cross-border compliance, quotes vs. estimates, and travel disclosures.
+          </p>
+        </div>
+        <div id="faqList" class="space-y-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- ADMIN OPERATIONS PORTAL VIEW                              -->
+  <!-- ========================================================= -->
+  <section id="adminView" class="hidden min-h-[75vh] bg-slate-50 py-8 sm:py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-slate-900 text-white text-[11px] font-bold uppercase tracking-wider">Admin Operations</span>
+            <span class="text-xs text-slate-500">Live In-Memory Prototype</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1.5">Enquiry &amp; Referral Dashboard</h1>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="openEnquiryModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700 transition">
+            + New Enquiry
+          </button>
+          <button type="button" onclick="switchView('public')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition">
+            Back to Website
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <p class="text-xs font-medium text-slate-500">Total Enquiries</p>
+          <p id="kpiTotal" class="text-3xl font-extrabold text-slate-900 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <p class="text-xs font-medium text-slate-500">New / In Review</p>
+          <p id="kpiNewReview" class="text-3xl font-extrabold text-amber-600 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <p class="text-xs font-medium text-slate-500">Consent Verified</p>
+          <p id="kpiConsent" class="text-3xl font-extrabold text-emerald-600 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <p class="text-xs font-medium text-slate-500">Quotes Received</p>
+          <p id="kpiQuotes" class="text-3xl font-extrabold text-teal-600 mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- Filters & Search -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <select id="adminStatusFilter" onchange="renderAdminTable()" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500/40">
+              <option value="ALL">All Statuses</option>
+              <option value="New">New</option>
+              <option value="In Review">In Review</option>
+              <option value="Awaiting Patient">Awaiting Patient</option>
+              <option value="Hospital Contacted">Hospital Contacted</option>
+              <option value="Quotation Received">Quotation Received</option>
+              <option value="Closed">Closed</option>
+            </select>
+            <select id="adminCountryFilter" onchange="renderAdminTable()" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500/40">
+              <option value="ALL">All Origin Countries</option>
+              <option value="UK">United Kingdom</option>
+              <option value="US">United States</option>
+              <option value="UAE">United Arab Emirates</option>
+              <option value="CA">Canada</option>
+              <option value="AU">Australia</option>
+              <option value="EU">Western Europe</option>
+            </select>
+          </div>
+          <input id="adminSearchInput" type="text" oninput="renderAdminTable()" placeholder="Search patient, ID, treatment..." class="w-full lg:w-72 rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/40" />
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-4">Case ID</th>
+                <th class="py-3 px-4">Patient &amp; Origin</th>
+                <th class="py-3 px-4">Treatment</th>
+                <th class="py-3 px-4">Urgency</th>
+                <th class="py-3 px-4">Consent</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case Detail Drawer -->
+  <div id="caseDrawerBackdrop" onclick="closeCaseDrawer()" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs"></div>
+  <aside id="caseDrawer" class="hidden fixed top-0 right-0 z-50 h-full w-full max-w-lg bg-white shadow-2xl border-l border-slate-200 flex flex-col">
+    <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+      <div>
+        <p id="drawerRefId" class="text-xs font-bold text-teal-600 uppercase tracking-wider">GCI-2026-0000</p>
+        <h2 id="drawerPatientName" class="text-lg font-bold text-slate-900">Patient Name</h2>
+      </div>
+      <button type="button" onclick="closeCaseDrawer()" aria-label="Close drawer" class="p-2 rounded-lg text-slate-500 hover:bg-slate-200/70 transition">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div id="drawerBody" class="flex-1 overflow-y-auto p-6 space-y-6"></div>
+  </aside>
+
+  <!-- ========================================================= -->
+  <!-- 4-STEP PROGRESSIVE PATIENT ENQUIRY MODAL                  -->
+  <!-- ========================================================= -->
+  <div id="enquiryModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs p-3 sm:p-6">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-6">
+        <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-bold">Patient Treatment Enquiry</h2>
+            <p class="text-xs text-slate-300 mt-0.5">Progressive 4-step form &bull; Prototype demo (dummy data only)</p>
+          </div>
+          <button type="button" onclick="closeEnquiryModal()" aria-label="Close modal" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="modalProgressBar" class="px-6 py-3 bg-slate-50 border-b border-slate-200">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 mb-2">
+            <span id="stepLabel1">1. Personal</span>
+            <span id="stepLabel2">2. Medical</span>
+            <span id="stepLabel3">3. Docs &amp; Travel</span>
+            <span id="stepLabel4">4. Consent</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="stepProgressFill" class="h-full bg-teal-600 transition-all duration-300" style="width: 25%"></div>
+          </div>
+        </div>
+
+        <form id="enquiryForm" onsubmit="submitEnquiryForm(event)" class="p-6">
+          <!-- Step 1: Personal & Contact -->
+          <div id="formStep1" class="space-y-4">
+            <h3 class="text-sm font-bold text-slate-900">Step 1: Personal &amp; Contact Details</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+                <input id="fFullName" type="text" required placeholder="e.g., Sarah Jenkins" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/40" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Date of Birth (optional)</label>
+                <input id="fDob" type="date" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/40" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Nationality *</label>
+                <input id="fNationality" type="text" required placeholder="e.g., British" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/40" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Country of Residence *</label>
+                <select id="fCountryCode" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/40">
+                  <option value="UK">United Kingdom</option>
+                  <option value="US">United States</option>
+                  <option value="UAE">United Arab Emirates</option>
+                  <option value="CA">Canada</option>
+                  <option value="AU">Australia</option>
+                  <option value="EU">Western Europe</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address *</label>
+                <input id="fEmail" type="email" required placeholder="name@example.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/40" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Phone / WhatsApp (with country code) *</label>
+                <input id="fPhone" type="tel" required placeholder="+44 7700 900077" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/40" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Preferred Language</label>
+                <select id="fLanguage" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/40">
+                  <option>English</option>
+                  <option>Arabic</option>
+                  <option>French</option>
+                  <option>German</option>
+                  <option>Hindi</option>
+                  <option>Other (Interpreter requested)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Enquiring For</label>
+                <select id="fForWho" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/40">
+                  <option>Self</option>
+                  <option>Family Member / Other</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Medical Information -->
+          <div id="formStep2" class="hidden space-y-4">
+            <h3 class="text-sm font-bold text-slate-900">Step 2: Medical Information</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Treatment / Condition *</label>
+                <select id="fTreatment" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/40">
+                  <option value="Cardiology">Cardiology</option>
+                  <option value="Orthopaedics">Orthopaedics</option>
+                  <option value="Oncology">Oncology</option>
+                  <option value="Neurology">Neurology</option>
+                  <option value="Fertility">Fertility</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Diagnosis Status</label>
+                <select id="fDiagnosis" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/40">
+                  <option>Diagnosed by clinician</option>
+                  <option>Awaiting confirmation / scans</option>
+                  <option>Seeking second opinion</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Urgency Level (non-emergency)</label>
+                <select id="fUrgency" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/40">
+                  <option value="Standard (3-6 months)">Standard (3–6 months)</option>
+                  <option value="Soon (1-3 months)">Soon (1–3 months)</option>
+                  <option value="Priority (Within 4 weeks)">Priority (Within 4 weeks)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Consultation Mode</label>
+                <select id="fConsultMode" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/40">
+                  <option>Online Video Consultation first</option>
+                  <option>Written Medical Opinion first</option>
+                  <option>In-person Consultation in India</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Preferred City / Hospital (optional)</label>
+              <input id="fCity" type="text" placeholder="e.g., Delhi NCR, Bengaluru, Chennai, Any" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/40" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Relevant History, Medications &amp; Allergies</label>
+              <textarea id="fHistory" rows="3" placeholder="Briefly describe prior treatments, current medicines, allergies, or questions..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/40"></textarea>
+            </div>
+          </div>
+
+          <!-- Step 3: Documents & Travel -->
+          <div id="formStep3" class="hidden space-y-4">
+            <h3 class="text-sm font-bold text-slate-900">Step 3: Documents &amp; Travel Planning</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Accepted formats: <strong>PDF, JPG, PNG</strong> (max 10 MB/file). Files are retained only for case coordination and deleted per retention policy. <em>Simulated upload for prototype.</em>
+            </p>
+            <label for="fFileInput" class="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 rounded-2xl p-6 bg-slate-50 hover:border-teal-600 hover:bg-teal-50/40 transition cursor-pointer text-center">
+              <svg class="w-8 h-8 text-teal-600 mb-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+              </svg>
+              <span class="text-sm font-semibold text-slate-900">Drag &amp; drop reports or click to browse</span>
+              <span class="text-xs text-slate-500 mt-0.5">PDF, JPG, PNG &bull; Max 10 MB</span>
+              <input id="fFileInput" type="file" multiple accept=".pdf,.jpg,.jpeg,.png" class="hidden" onchange="handleFileSelect(event)" />
+            </label>
+            <div id="selectedFilesList" class="space-y-1.5"></div>
+
+            <div class="grid sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Target Timeframe</label>
+                <input id="fTimeframe" type="text" placeholder="e.g., Feb–Mar 2027" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/40" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Accompanying Travelers</label>
+                <select id="fCompanions" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/40">
+                  <option value="0">0 (Solo)</option>
+                  <option value="1" selected>1 Companion</option>
+                  <option value="2">2 Companions</option>
+                  <option value="3">3 Companions</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <span class="block text-xs font-semibold text-slate-700 mb-2">Travel Assistance Requests (optional)</span>
+              <div class="grid grid-cols-2 gap-2 text-xs text-slate-700">
+                <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
+                  <input id="tVisa" type="checkbox" class="accent-teal-600" /> Medical Visa Guidance
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
+                  <input id="tAirport" type="checkbox" class="accent-teal-600" /> Airport Transfer
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
+                  <input id="tStay" type="checkbox" class="accent-teal-600" /> Accommodation Options
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
+                  <input id="tInterpreter" type="checkbox" class="accent-teal-600" /> Interpreter Support
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4: Consent & Declarations -->
+          <div id="formStep4" class="hidden space-y-4">
+            <h3 class="text-sm font-bold text-slate-900">Step 4: Consent &amp; Declarations</h3>
+            <p class="text-xs text-slate-600">All three declarations are required before storing or sharing your enquiry:</p>
+
+            <div class="space-y-3">
+              <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer hover:border-teal-400 transition">
+                <input id="cProcess" type="checkbox" class="mt-0.5 w-4 h-4 accent-teal-600 rounded" />
+                <span class="text-xs text-slate-700 leading-relaxed">
+                  <strong>1. Consent to Process Health Data:</strong> I consent to GlobalCare India processing the contact and health information provided solely to triage and coordinate my enquiry.
+                </span>
+              </label>
+              <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer hover:border-teal-400 transition">
+                <input id="cShare" type="checkbox" class="mt-0.5 w-4 h-4 accent-teal-600 rounded" />
+                <span class="text-xs text-slate-700 leading-relaxed">
+                  <strong>2. Separate Permission to Share Records:</strong> I give separate permission to share selected records with named/selected partner hospitals in India solely for medical opinion and quotation purposes.
+                </span>
+              </label>
+              <label class="flex items-start gap-3 p-3.5 rounded-xl border border-amber-200 bg-amber-50 cursor-pointer hover:border-amber-400 transition">
+                <input id="cDisclaimer" type="checkbox" class="mt-0.5 w-4 h-4 accent-teal-600 rounded" />
+                <span class="text-xs text-amber-950 leading-relaxed">
+                  <strong>3. Non-Emergency &amp; Facilitation Confirmation:</strong> I confirm I understand GlobalCare India does not provide emergency care, diagnoses, or replace a qualified clinician.
+                </span>
+              </label>
+            </div>
+            <p id="consentError" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+              Please tick all three required consent declarations to submit.
+            </p>
+          </div>
+
+          <!-- Confirmation View -->
+          <div id="formConfirmation" class="hidden text-center py-6 space-y-4">
+            <div class="w-14 h-14 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
+              <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900">Enquiry Submitted Successfully</h3>
+            <p class="text-sm text-slate-600">Reference ID: <strong id="confirmRefId" class="text-teal-700 font-mono">GCI-2026-1005</strong></p>
+            <p class="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
+              Your case has been added to the live in-memory <strong>Admin Operations Portal</strong> with status <strong>New</strong>.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-3 pt-2">
+              <button type="button" onclick="closeEnquiryModal(); switchView('admin')" class="px-5 py-2.5 rounded-xl bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700 transition">
+                Open Admin Portal
+              </button>
+              <button type="button" onclick="closeEnquiryModal()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition">
+                Done
+              </button>
+            </div>
+          </div>
+
+          <!-- Footer Nav -->
+          <div id="modalNavFooter" class="mt-7 pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
+            <button id="prevStepBtn" type="button" onclick="changeStep(-1)" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition invisible">
+              &larr; Back
+            </button>
+            <button id="nextStepBtn" type="button" onclick="changeStep(1)" class="px-5 py-2.5 rounded-xl bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700 transition">
+              Continue &rarr;
+            </button>
+            <button id="submitEnquiryBtn" type="submit" class="hidden px-6 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition">
+              Submit Enquiry
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid md:grid-cols-4 gap-8">
+        <div class="md:col-span-2 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-teal-600 flex items-center justify-center text-white">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+            </div>
+            <span class="text-lg font-bold text-white">GlobalCare India</span>
+          </div>
+          <p class="text-sm text-slate-400 max-w-md leading-relaxed">
+            International patient healthcare and medical travel coordination platform serving high-cost healthcare markets worldwide. Diagnosis and final quotations remain the responsibility of qualified hospitals and clinicians.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Platform</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><a href="#how-it-works" onclick="switchView('public')" class="hover:text-white transition">How It Works</a></li>
+            <li><a href="#treatments" onclick="switchView('public')" class="hover:text-white transition">Treatments</a></li>
+            <li><a href="#hospitals" onclick="switchView('public')" class="hover:text-white transition">Partner Hospitals</a></li>
+            <li><a href="#cost-estimator" onclick="switchView('public')" class="hover:text-white transition">Cost Estimator</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Compliance Placeholders</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li>Privacy Notice (DPDP &amp; UK GDPR)</li>
+            <li>Consent &amp; Record-Sharing Terms</li>
+            <li>Third-Party Travel Disclosures</li>
+            <li id="footerEmergencyLine" class="pt-1 text-xs text-amber-300/90">Non-emergency only (UK: call 999).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
+        <p>Prototype Status: Planning &amp; UI Demonstration Only &bull; Strictly Dummy Data &bull; Not Medical, Legal, or Immigration Advice.</p>
+        <p>&copy; 2026 GlobalCare India (Roadmap v1.0)</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] bg-slate-900 text-white text-sm font-medium px-5 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2">
+    <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+    </svg>
+    <span id="toastText">Updated</span>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. MULTI-COUNTRY CONFIGURATION & SEEDED DATA
+    // =========================================================
+    const MARKETS = {
+      UK:  { name: 'United Kingdom', short: 'UK', code: 'GBP', symbol: '£', inrRate: 108, emergency: '999', dial: '+44', flag: '🇬🇧' },
+      US:  { name: 'United States',  short: 'US', code: 'USD', symbol: '$', inrRate: 84,  emergency: '911', dial: '+1',  flag: '🇺🇸' },
+      UAE: { name: 'United Arab Emirates', short: 'UAE', code: 'AED', symbol: 'AED ', inrRate: 22.9, emergency: '998', dial: '+971', flag: '🇦🇪' },
+      CA:  { name: 'Canada',         short: 'CA', code: 'CAD', symbol: 'C$', inrRate: 61, emergency: '911', dial: '+1',  flag: '🇨🇦' },
+      AU:  { name: 'Australia',      short: 'AU', code: 'AUD', symbol: 'A$', inrRate: 55, emergency: '000', dial: '+61', flag: '🇦🇺' },
+      EU:  { name: 'Western Europe', short: 'EU', code: 'EUR', symbol: '€',  inrRate: 91, emergency: '112', dial: '+49', flag: '🇪🇺' }
+    };
+
+    const TREATMENTS = [
+      {
+        name: 'Cardiology',
+        desc: 'Coronary bypass evaluations, valve repair opinions, and multidisciplinary cardiac team reviews.',
+        tag: 'High Demand',
+        icon: 'M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z'
+      },
+      {
+        name: 'Orthopaedics',
+        desc: 'Joint replacements, spine assessments, sports injury pathways, and recovery planning.',
+        tag: 'Popular Choice',
+        icon: 'M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25'
+      },
+      {
+        name: 'Oncology',
+        desc: 'Second opinions, pathology/scan reviews, and coordinated surgical or medical oncology planning.',
+        tag: 'MDT Review',
+        icon: 'M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z'
+      },
+      {
+        name: 'Neurology',
+        desc: 'Complex spine, movement disorder evaluations, and specialist neurosurgical opinions.',
+        tag: 'Specialist Desk',
+        icon: 'M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z'
+      },
+      {
+        name: 'Fertility',
+        desc: 'Confidential fertility evaluations, IVF cycle planning, and structured travel timelines.',
+        tag: 'Confidential',
+        icon: 'M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0z'
+      }
+    ];
+
+    const HOSPITALS = [
+      {
+        name: 'Aurelia Multi-Specialty Hospital',
+        city: 'New Delhi (NCR)',
+        specialties: ['Cardiology', 'Oncology', 'Neurology'],
+        note: 'Placeholder accreditation — verification pending documented evidence.'
+      },
+      {
+        name: 'Sahyadri Metro Care Institute',
+        city: 'Bengaluru, Karnataka',
+        specialties: ['Orthopaedics', 'Neurology', 'Cardiology'],
+        note: 'Placeholder accreditation — verification pending documented evidence.'
+      },
+      {
+        name: 'Coromandel Clinical Centre',
+        city: 'Chennai, Tamil Nadu',
+        specialties: ['Fertility', 'Oncology', 'Cardiology'],
+        note: 'Placeholder accreditation — verification pending documented evidence.'
+      }
+    ];
+
+    const FAQS = [
+      {
+        q: 'How does consent work before my medical records are shared?',
+        a: 'GlobalCare India enforces separate consent gates: first for us to process your enquiry, and a separate explicit permission before sharing selected records with named/selected partner hospitals.'
+      },
+      {
+        q: 'How do you handle privacy (India DPDP, UK GDPR & cross-border transfers)?',
+        a: 'Before handling real patient health data, legal and privacy reviews are required across India DPDP, UK GDPR, and applicable origin-market laws. We restrict access to least-privilege staff and never share reports via personal email or chat apps.'
+      },
+      {
+        q: 'What is the difference between Cost Estimator results and hospital quotations?',
+        a: 'Cost Estimator figures are indicative planning bands (low / indicative / high) for budgeting only. Confirmed quotations are issued directly by qualified Indian hospitals with inclusions, exclusions, currency, and validity date.'
+      },
+      {
+        q: 'How are third-party travel services disclosed?',
+        a: 'Flights, visas, accommodation, transfers, and interpreter services coordinated through third-party providers carry clear disclosures of provider terms, applicable fees, commissions, and cancellation policies.'
+      }
+    ];
+
+    // Base INR indicative amounts for hospital + tests + medicines (before travel buffer)
+    const TREATMENT_INR_BASE = {
+      Cardiology:   { ukBenchmarkGbp: [22000, 34000], standard: 560000, premium: 740000, quaternary: 960000 },
+      Orthopaedics: { ukBenchmarkGbp: [14000, 21000], standard: 420000, premium: 540000, quaternary: 700000 },
+      Oncology:     { ukBenchmarkGbp: [18000, 32000], standard: 510000, premium: 680000, quaternary: 880000 },
+      Neurology:    { ukBenchmarkGbp: [16000, 28000], standard: 480000, premium: 630000, quaternary: 820000 },
+      Fertility:    { ukBenchmarkGbp: [6000, 11000],  standard: 220000, premium: 310000, quaternary: 410000 }
+    };
+
+    let activeMarket = 'UK';
+    let selectedTier = 'premium';
+    let currentStep = 1;
+    let uploadedFiles = [];
+
+    // 4 Realistic Pre-populated Dummy Cases (UK, US, UAE, Canada)
+    let enquiries = [
+      {
+        id: 'GCI-2026-1001',
+        fullName: 'Arthur Pendelton',
+        countryCode: 'UK',
+        nationality: 'British',
+        dob: '1962-04-12',
+        email: 'a.pendelton@example.co.uk',
+        phone: '+44 7700 900124',
+        language: 'English',
+        forWho: 'Self',
+        treatment: 'Orthopaedics',
+        diagnosis: 'Diagnosed by clinician',
+        urgency: 'Soon (1-3 months)',
+        consultMode: 'Online Video Consultation first',
+        city: 'Bengaluru',
+        history: 'Bilateral knee osteoarthritis. Occasional Ibuprofen.',
+        files: ['knee_xray_2026.pdf'],
+        timeframe: 'Feb 2027',
+        companions: '1',
+        travelNeeds: ['Airport Transfer', 'Accommodation Options'],
+        consent: { process: true, share: true, disclaimer: true },
+        status: 'Quotation Received',
+        createdAt: '2026-12-16',
+        notes: [
+          { ts: '2026-12-16 10:15', text: 'Initial triage completed; X-ray legible.' },
+          { ts: '2026-12-17 14:40', text: 'Referred to Sahyadri Metro Care Institute.' }
+        ],
+        quotation: {
+          hospital: 'Sahyadri Metro Care Institute',
+          currency: 'GBP',
+          amount: '£5,250',
+          inclusions: 'Surgeon fees, implants, 5-day inpatient stay, initial physio',
+          exclusions: 'Flights, visa, extended recovery hotel',
+          validity: '2027-01-31'
+        }
+      },
+      {
+        id: 'GCI-2026-1002',
+        fullName: 'Michael Carter',
+        countryCode: 'US',
+        nationality: 'American',
+        dob: '1958-11-03',
+        email: 'm.carter@example.com',
+        phone: '+1 415 555 0198',
+        language: 'English',
+        forWho: 'Self',
+        treatment: 'Cardiology',
+        diagnosis: 'Diagnosed by clinician',
+        urgency: 'Priority (Within 4 weeks)',
+        consultMode: 'Online Video Consultation first',
+        city: 'New Delhi (NCR)',
+        history: 'Seeking CABG second opinion due to high out-of-pocket deductible.',
+        files: ['echo_report.pdf', 'angiogram_summary.jpg'],
+        timeframe: 'Jan 2027',
+        companions: '1',
+        travelNeeds: ['Medical Visa Guidance', 'Airport Transfer'],
+        consent: { process: true, share: true, disclaimer: true },
+        status: 'Hospital Contacted',
+        createdAt: '2026-12-17',
+        notes: [{ ts: '2026-12-17 16:05', text: 'Sent records to Aurelia Multi-Specialty international desk.' }],
+        quotation: null
+      },
+      {
+        id: 'GCI-2026-1003',
+        fullName: 'Amira Al-Mansoori',
+        countryCode: 'UAE',
+        nationality: 'Emirati',
+        dob: '1991-07-22',
+        email: 'amira.m@example.ae',
+        phone: '+971 50 555 0142',
+        language: 'Arabic',
+        forWho: 'Self',
+        treatment: 'Fertility',
+        diagnosis: 'Seeking second opinion',
+        urgency: 'Standard (3-6 months)',
+        consultMode: 'Written Medical Opinion first',
+        city: 'Chennai',
+        history: 'Confidential IVF cycle timeline evaluation.',
+        files: [],
+        timeframe: 'Mar 2027',
+        companions: '1',
+        travelNeeds: ['Interpreter Support', 'Accommodation Options'],
+        consent: { process: true, share: true, disclaimer: true },
+        status: 'In Review',
+        createdAt: '2026-12-18',
+        notes: [{ ts: '2026-12-18 09:30', text: 'Awaiting baseline lab reports from patient.' }],
+        quotation: null
+      },
+      {
+        id: 'GCI-2026-1004',
+        fullName: 'David Tremblay',
+        countryCode: 'CA',
+        nationality: 'Canadian',
+        dob: '1970-02-19',
+        email: 'd.tremblay@example.ca',
+        phone: '+1 604 555 0111',
+        language: 'English',
+        forWho: 'Family Member / Other',
+        treatment: 'Oncology',
+        diagnosis: 'Awaiting confirmation / scans',
+        urgency: 'Priority (Within 4 weeks)',
+        consultMode: 'Online Video Consultation first',
+        city: 'Any',
+        history: 'Enquiring for sister regarding MDT oncology review.',
+        files: ['ct_scan_summary.pdf'],
+        timeframe: 'Jan 2027',
+        companions: '2',
+        travelNeeds: ['Medical Visa Guidance'],
+        consent: { process: true, share: true, disclaimer: true },
+        status: 'New',
+        createdAt: '2026-12-19',
+        notes: [{ ts: '2026-12-19 11:20', text: 'Auto-acknowledgement logged. Ready for triage.' }],
+        quotation: null
+      }
+    ];
+
+    // =========================================================
+    // 2. COUNTRY SWITCHING & SYNC
+    // =========================================================
+    function handleGlobalCountryChange(countryCode) {
+      activeMarket = countryCode;
+      const m = MARKETS[countryCode];
+
+      // Update Emergency Disclaimer Banner & Footer
+      document.getElementById('emergencyBannerText').innerHTML =
+        `<strong class="text-white font-semibold">Emergency Disclaimer:</strong> GlobalCare India is a planned healthcare facilitation &amp; coordination service—not emergency care or a clinic. For urgent medical emergencies in ${m.name}, call <strong class="text-amber-300">${m.emergency}</strong> immediately. Do not use enquiry queues for emergencies.`;
+      document.getElementById('footerEmergencyLine').textContent =
+        `Non-emergency only (${m.short}: call ${m.emergency}).`;
+
+      // Update Hero labels
+      document.getElementById('heroMarketLabel').textContent = m.name;
+      document.getElementById('heroCardOrigin').textContent = `${m.name} (${m.code} ${m.symbol.trim()})`;
+
+      // Sync Enquiry Form Country Selector
+      document.getElementById('fCountryCode').value = countryCode;
+      document.getElementById('fPhone').placeholder = `${m.dial} ...`;
+
+      // Update Cost Estimator
+      updateCostEstimator();
+      showToast(`Market switched to ${m.name} (${m.code})`);
+    }
+
+    // =========================================================
+    // 3. RENDER PUBLIC SECTIONS
+    // =========================================================
+    function renderTreatments() {
+      const grid = document.getElementById('treatmentsGrid');
+      grid.innerHTML = TREATMENTS.map(t => `
+        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-teal-400 hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-11 h-11 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center border border-teal-100">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="${t.icon}" />
+                </svg>
+              </div>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-600">${t.tag}</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900">${t.name}</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">${t.desc}</p>
+          </div>
+          <button type="button" onclick="openEnquiryModal('${t.name}')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-white border border-slate-300 text-teal-700 font-semibold text-sm hover:bg-teal-600 hover:text-white hover:border-teal-600 transition">
+            Request Review
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderHospitals() {
+      const grid = document.getElementById('hospitalsGrid');
+      grid.innerHTML = HOSPITALS.map(h => `
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div class="p-6">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-semibold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-md">${h.city}</span>
+              <span class="text-[10px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">Verification Pending</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">${h.name}</h3>
+            <div class="flex flex-wrap gap-1.5 mt-3">
+              ${h.specialties.map(s => `<span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">${s}</span>`).join('')}
+            </div>
+            <p class="text-xs text-slate-500 mt-4 pt-3 border-t border-slate-100 leading-relaxed">${h.note}</p>
+          </div>
+          <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+            <span class="text-[11px] text-slate-500 font-medium">Illustrative Profile</span>
+            <button type="button" onclick="openEnquiryModal('${h.specialties[0]}')" class="text-xs font-bold text-teal-700 hover:underline">Enquire &rarr;</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderFaqs() {
+      document.getElementById('faqList').innerHTML = FAQS.map((item, idx) => `
+        <div class="accordion-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm ${idx === 0 ? 'open' : ''}">
+          <button type="button" onclick="this.parentElement.classList.toggle('open')" class="w-full px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition">
+            <span class="font-semibold text-slate-900 text-sm sm:text-base">${item.q}</span>
+            <svg class="accordion-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <div class="px-5 sm:px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">${item.a}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================
+    // 4. COST ESTIMATOR (Dynamic Currency + INR)
+    // =========================================================
+    function selectTier(tier) {
+      selectedTier = tier;
+      document.querySelectorAll('.tier-btn').forEach(btn => {
+        btn.className = btn.dataset.tier === tier
+          ? 'tier-btn px-3 py-2.5 rounded-xl border text-xs font-semibold transition bg-teal-600 text-white border-teal-600'
+          : 'tier-btn px-3 py-2.5 rounded-xl border text-xs font-semibold transition bg-white text-slate-700 border-slate-300 hover:bg-slate-100';
+      });
+      updateCostEstimator();
+    }
+
+    function formatOriginCurrency(amountInr, market) {
+      const val = Math.round((amountInr / market.inrRate) / 50) * 50;
+      return `${market.symbol}${val.toLocaleString('en-US')}`;
+    }
+
+    function formatInr(val) {
+      return `₹${Math.round(val / 1000 * 1000).toLocaleString('en-IN')}`;
+    }
+
+    function updateCostEstimator() {
+      const m = MARKETS[activeMarket];
+      const treatKey = document.getElementById('estTreatment').value;
+      const travelers = parseInt(document.getElementById('estTravelers').value, 10);
+
+      document.getElementById('estTravelersLabel').textContent =
+        travelers === 0 ? 'Solo Patient' : `${travelers} Companion${travelers > 1 ? 's' : ''}`;
+      document.getElementById('estimatorHeading').textContent = `${m.name} vs India Cost Estimator`;
+      document.getElementById('originBenchmarkLabel').textContent = `${m.short} Private Benchmark`;
+      document.getElementById('originCurrencyBadge').textContent = m.code;
+      document.getElementById('fxTimestampNote').textContent =
+        `Exchange rate baseline: ${m.symbol}1 ≈ ₹${m.inrRate} INR (illustrative snapshot, 19 Dec 2026).`;
+
+      const t = TREATMENT_INR_BASE[treatKey];
+      const baseInr = t[selectedTier];
+      // Add flights, visa, accommodation, local transport & recovery stay buffer in INR
+      const travelInr = 95000 + (travelers * 72000);
+      const midInr = baseInr + travelInr;
+      const lowInr = Math.round(midInr * 0.85);
+      const highInr = Math.round(midInr * 1.18);
+
+      // Origin benchmark converted from UK GBP baseline to active currency
+      const bmLowInr = t.ukBenchmarkGbp[0] * MARKETS.UK.inrRate;
+      const bmHighInr = t.ukBenchmarkGbp[1] * MARKETS.UK.inrRate;
+      document.getElementById('estOriginRange').textContent =
+        `${formatOriginCurrency(bmLowInr, m)} – ${formatOriginCurrency(bmHighInr, m)}`;
+
+      document.getElementById('estIndiaMidOrigin').textContent = formatOriginCurrency(midInr, m);
+      document.getElementById('estIndiaMidInr').textContent = `≈ ${formatInr(midInr)} INR`;
+
+      document.getElementById('estLowOrigin').textContent = formatOriginCurrency(lowInr, m);
+      document.getElementById('estLowInr').textContent = formatInr(lowInr);
+      document.getElementById('estMidOrigin').textContent = formatOriginCurrency(midInr, m);
+      document.getElementById('estMidInr').textContent = formatInr(midInr);
+      document.getElementById('estHighOrigin').textContent = formatOriginCurrency(highInr, m);
+      document.getElementById('estHighInr').textContent = formatInr(highInr);
+    }
+
+    function openEnquiryFromEstimator() {
+      const treat = document.getElementById('estTreatment').value;
+      openEnquiryModal(treat);
+    }
+
+    // =========================================================
+    // 5. NAVIGATION & VIEW TOGGLE
+    // =========================================================
+    function switchView(view) {
+      const pub = document.getElementById('publicView');
+      const adm = document.getElementById('adminView');
+      const nav = document.getElementById('publicNavLinks');
+      const txt = document.getElementById('adminToggleText');
+
+      if (view === 'admin') {
+        pub.classList.add('hidden');
+        adm.classList.remove('hidden');
+        nav.classList.add('invisible');
+        txt.textContent = 'Public Site';
+        renderAdminTable();
+      } else {
+        adm.classList.add('hidden');
+        pub.classList.remove('hidden');
+        nav.classList.remove('invisible');
+        txt.textContent = 'Admin Portal';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function togglePortalView() {
+      const isPublic = !document.getElementById('publicView').classList.contains('hidden');
+      switchView(isPublic ? 'admin' : 'public');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.add('hidden');
+    }
+
+    // =========================================================
+    // 6. 4-STEP PROGRESSIVE ENQUIRY MODAL
+    // =========================================================
+    function openEnquiryModal(preselectTreatment = null) {
+      currentStep = 1;
+      uploadedFiles = [];
+      document.getElementById('enquiryForm').reset();
+      document.getElementById('fCountryCode').value = activeMarket;
+      document.getElementById('fPhone').placeholder = `${MARKETS[activeMarket].dial} ...`;
+      document.getElementById('selectedFilesList').innerHTML = '';
+      document.getElementById('consentError').classList.add('hidden');
+      document.getElementById('formConfirmation').classList.add('hidden');
+      document.getElementById('modalProgressBar').classList.remove('hidden');
+      document.getElementById('modalNavFooter').classList.remove('hidden');
+
+      if (preselectTreatment) {
+        document.getElementById('fTreatment').value = preselectTreatment;
+      }
+
+      updateStepUI();
+      document.getElementById('enquiryModal').classList.remove('hidden');
+    }
+
+    function closeEnquiryModal() {
+      document.getElementById('enquiryModal').classList.add('hidden');
+    }
+
+    function updateStepUI() {
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById(`formStep${i}`).classList.toggle('hidden', i !== currentStep);
+        const lbl = document.getElementById(`stepLabel${i}`);
+        lbl.className = i <= currentStep ? 'text-teal-700 font-bold' : 'text-slate-400';
+      }
+      document.getElementById('stepProgressFill').style.width = `${currentStep * 25}%`;
+      document.getElementById('prevStepBtn').classList.toggle('invisible', currentStep === 1);
+      document.getElementById('nextStepBtn').classList.toggle('hidden', currentStep === 4);
+      document.getElementById('submitEnquiryBtn').classList.toggle('hidden', currentStep !== 4);
+    }
+
+    function changeStep(delta) {
+      if (delta === 1 && currentStep === 1) {
+        if (!document.getElementById('fFullName').value.trim() ||
+            !document.getElementById('fNationality').value.trim() ||
+            !document.getElementById('fEmail').value.trim() ||
+            !document.getElementById('fPhone').value.trim()) {
+          showToast('Please complete required personal & contact fields.');
+          return;
+        }
+      }
+      currentStep = Math.max(1, Math.min(4, currentStep + delta));
+      updateStepUI();
+    }
+
+    function handleFileSelect(event) {
+      Array.from(event.target.files).forEach(file => {
+        if (file.size <= 10 * 1024 * 1024) uploadedFiles.push(file.name);
+        else showToast(`${file.name} exceeds 10 MB limit.`);
+      });
+      renderUploadedFiles();
+    }
+
+    function renderUploadedFiles() {
+      document.getElementById('selectedFilesList').innerHTML = uploadedFiles.map((f, i) => `
+        <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-teal-50 border border-teal-200 text-xs">
+          <span class="truncate font-medium text-slate-800">${f}</span>
+          <button type="button" onclick="uploadedFiles.splice(${i},1); renderUploadedFiles()" class="text-red-600 font-bold ml-3">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    function submitEnquiryForm(event) {
+      event.preventDefault();
+      if (!document.getElementById('cProcess').checked ||
+          !document.getElementById('cShare').checked ||
+          !document.getElementById('cDisclaimer').checked) {
+        document.getElementById('consentError').classList.remove('hidden');
+        return;
+      }
+      document.getElementById('consentError').classList.add('hidden');
+
+      const travelNeeds = [];
+      if (document.getElementById('tVisa').checked) travelNeeds.push('Medical Visa Guidance');
+      if (document.getElementById('tAirport').checked) travelNeeds.push('Airport Transfer');
+      if (document.getElementById('tStay').checked) travelNeeds.push('Accommodation Options');
+      if (document.getElementById('tInterpreter').checked) travelNeeds.push('Interpreter Support');
+
+      const refId = `GCI-2026-${1001 + enquiries.length}`;
+      const now = new Date().toISOString().slice(0, 16).replace('T', ' ');
+      enquiries.unshift({
+        id: refId,
+        fullName: document.getElementById('fFullName').value.trim(),
+        dob: document.getElementById('fDob').value || 'Not provided',
+        nationality: document.getElementById('fNationality').value.trim(),
+        countryCode: document.getElementById('fCountryCode').value,
+        email: document.getElementById('fEmail').value.trim(),
+        phone: document.getElementById('fPhone').value.trim(),
+        language: document.getElementById('fLanguage').value,
+        forWho: document.getElementById('fForWho').value,
+        treatment: document.getElementById('fTreatment').value,
+        diagnosis: document.getElementById('fDiagnosis').value,
+        urgency: document.getElementById('fUrgency').value,
+        consultMode: document.getElementById('fConsultMode').value,
+        city: document.getElementById('fCity').value.trim() || 'Any',
+        history: document.getElementById('fHistory').value.trim() || 'None provided',
+        files: [...uploadedFiles],
+        timeframe: document.getElementById('fTimeframe').value.trim() || 'Flexible',
+        companions: document.getElementById('fCompanions').value,
+        travelNeeds,
+        consent: { process: true, share: true, disclaimer: true },
+        status: 'New',
+        createdAt: new Date().toISOString().split('T')[0],
+        notes: [{ ts: now, text: 'Enquiry received & auto-acknowledgement logged.' }],
+        quotation: null
+      });
+
+      document.getElementById('confirmRefId').textContent = refId;
+      for (let i = 1; i <= 4; i++) document.getElementById(`formStep${i}`).classList.add('hidden');
+      document.getElementById('modalProgressBar').classList.add('hidden');
+      document.getElementById('modalNavFooter').classList.add('hidden');
+      document.getElementById('formConfirmation').classList.remove('hidden');
+
+      renderAdminTable();
+      showToast(`Enquiry ${refId} created`);
+    }
+
+    // =========================================================
+    // 7. ADMIN OPERATIONS PORTAL & CASE DRAWER
+    // =========================================================
+    const STATUS_BADGE = {
+      'New': 'bg-sky-50 text-sky-700 border-sky-200',
+      'In Review': 'bg-amber-50 text-amber-700 border-amber-200',
+      'Awaiting Patient': 'bg-orange-50 text-orange-700 border-orange-200',
+      'Hospital Contacted': 'bg-indigo-50 text-indigo-700 border-indigo-200',
+      'Quotation Received': 'bg-teal-50 text-teal-700 border-teal-200',
+      'Closed': 'bg-slate-100 text-slate-600 border-slate-200'
+    };
+
+    function renderAdminTable() {
+      document.getElementById('kpiTotal').textContent = enquiries.length;
+      document.getElementById('kpiNewReview').textContent =
+        enquiries.filter(e => e.status === 'New' || e.status === 'In Review').length;
+      document.getElementById('kpiConsent').textContent =
+        enquiries.filter(e => e.consent.process && e.consent.share && e.consent.disclaimer).length;
+      document.getElementById('kpiQuotes').textContent =
+        enquiries.filter(e => e.quotation !== null || e.status === 'Quotation Received').length;
+
+      const sf = document.getElementById('adminStatusFilter').value;
+      const cf = document.getElementById('adminCountryFilter').value;
+      const q = document.getElementById('adminSearchInput').value.trim().toLowerCase();
+
+      const filtered = enquiries.filter(e => {
+        const ms = sf === 'ALL' || e.status === sf;
+        const mc = cf === 'ALL' || e.countryCode === cf;
+        const mq = !q || e.fullName.toLowerCase().includes(q) || e.id.toLowerCase().includes(q) || e.treatment.toLowerCase().includes(q);
+        return ms && mc && mq;
+      });
+
+      const tbody = document.getElementById('adminTableBody');
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-slate-500 text-sm">No enquiries match your current filters.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(e => {
+        const m = MARKETS[e.countryCode] || MARKETS.UK;
+        return `
+          <tr class="hover:bg-slate-50 transition cursor-pointer" onclick="openCaseDrawer('${e.id}')">
+            <td class="py-3.5 px-4 font-mono text-xs font-semibold text-teal-700">${e.id}</td>
+            <td class="py-3.5 px-4">
+              <p class="font-semibold text-slate-900">${e.fullName}</p>
+              <span class="inline-flex items-center gap-1 text-[11px] font-medium text-slate-600">${m.flag} ${m.name}</span>
+            </td>
+            <td class="py-3.5 px-4 text-slate-700">${e.treatment}</td>
+            <td class="py-3.5 px-4 text-xs text-slate-600">${e.urgency}</td>
+            <td class="py-3.5 px-4">
+              <span class="inline-flex text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">3/3 Verified</span>
+            </td>
+            <td class="py-3.5 px-4">
+              <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full border ${STATUS_BADGE[e.status] || ''}">${e.status}</span>
+            </td>
+            <td class="py-3.5 px-4 text-right">
+              <button type="button" onclick="event.stopPropagation(); openCaseDrawer('${e.id}')" class="text-xs font-bold text-teal-700 hover:underline">Manage &rarr;</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openCaseDrawer(id) {
+      const e = enquiries.find(x => x.id === id);
+      if (!e) return;
+      const m = MARKETS[e.countryCode] || MARKETS.UK;
+      document.getElementById('drawerRefId').textContent = `${e.id} • ${m.flag} ${m.name}`;
+      document.getElementById('drawerPatientName').textContent = e.fullName;
+
+      document.getElementById('drawerBody').innerHTML = `
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Case Status</label>
+          <select onchange="updateCaseStatus('${e.id}', this.value)" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-900">
+            ${['New','In Review','Awaiting Patient','Hospital Contacted','Quotation Received','Closed'].map(s =>
+              `<option value="${s}" ${s === e.status ? 'selected' : ''}>${s}</option>`
+            ).join('')}
+          </select>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Consent Verification</h3>
+          <div class="flex flex-wrap gap-2 text-xs font-semibold">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">&#10003; Process Health Data</span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">&#10003; Share With Hospitals</span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">&#10003; Non-Emergency Ack.</span>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-200 pt-4 space-y-2 text-xs">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Patient &amp; Travel Summary</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div><span class="text-slate-500 block">Email</span><span class="font-medium text-slate-900">${e.email}</span></div>
+            <div><span class="text-slate-500 block">Phone / WhatsApp</span><span class="font-medium text-slate-900">${e.phone}</span></div>
+            <div><span class="text-slate-500 block">Treatment</span><span class="font-medium text-slate-900">${e.treatment}</span></div>
+            <div><span class="text-slate-500 block">Timeframe / Companions</span><span class="font-medium text-slate-900">${e.timeframe} (${e.companions})</span></div>
+            <div><span class="text-slate-500 block">Documents</span><span class="font-medium text-slate-900">${e.files.length ? e.files.join(', ') : 'None'}</span></div>
+            <div><span class="text-slate-500 block">Travel Assistance</span><span class="font-medium text-slate-900">${e.travelNeeds.length ? e.travelNeeds.join(', ') : 'None'}</span></div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 text-slate-700 mt-2"><strong>History / Notes:</strong> ${e.history}</div>
+        </div>
+
+        <div class="border-t border-slate-200 pt-4 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Timestamped Internal Notes</h3>
+          <div class="space-y-2 max-h-40 overflow-y-auto">
+            ${e.notes.map(n => `<div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs"><span class="font-semibold text-teal-700">${n.ts}:</span> ${n.text}</div>`).join('')}
+          </div>
+          <div class="flex gap-2">
+            <input id="newNoteInput" type="text" placeholder="Add timestamped note..." class="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-xs" />
+            <button type="button" onclick="addCaseNote('${e.id}')" class="px-3.5 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold">Add</button>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-200 pt-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Hospital Quotation Record</h3>
+            <span class="text-[10px] font-semibold text-slate-500">Separate from estimates</span>
+          </div>
+          ${e.quotation ? `
+            <div class="p-4 rounded-xl bg-teal-50 border border-teal-200 text-xs space-y-1.5">
+              <div class="flex justify-between items-center">
+                <strong class="text-slate-900 text-sm">${e.quotation.hospital}</strong>
+                <span class="font-extrabold text-teal-700 text-sm">${e.quotation.amount} (${e.quotation.currency})</span>
+              </div>
+              <p><strong>Inclusions:</strong> ${e.quotation.inclusions}</p>
+              <p><strong>Exclusions:</strong> ${e.quotation.exclusions}</p>
+              <p class="text-slate-500"><strong>Valid Until:</strong> ${e.quotation.validity}</p>
+            </div>
+          ` : `
+            <div class="space-y-2.5 p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <input id="qHospital" type="text" placeholder="Hospital source" value="Aurelia Multi-Specialty Hospital" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs" />
+              <div class="grid grid-cols-3 gap-2">
+                <input id="qAmount" type="text" placeholder="Amount" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs col-span-1" />
+                <select id="qCurrency" class="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs col-span-1">
+                  <option ${m.code==='GBP'?'selected':''}>GBP</option>
+                  <option ${m.code==='USD'?'selected':''}>USD</option>
+                  <option ${m.code==='AED'?'selected':''}>AED</option>
+                  <option ${m.code==='CAD'?'selected':''}>CAD</option>
+                  <option ${m.code==='AUD'?'selected':''}>AUD</option>
+                  <option ${m.code==='EUR'?'selected':''}>EUR</option>
+                  <option>INR</option>
+                </select>
+                <input id="qValidity" type="date" value="2027-02-15" class="rounded-lg border border-slate-300 px-2 py-1.5 text-xs col-span-1" />
+              </div>
+              <input id="qInclusions" type="text" placeholder="Inclusions" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs" />
+              <input id="qExclusions" type="text" placeholder="Exclusions" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs" />
+              <button type="button" onclick="saveCaseQuotation('${e.id}')" class="w-full py-2 rounded-lg bg-teal-600 text-white text-xs font-semibold hover:bg-teal-700">Save Hospital Quotation</button>
+            </div>
+          `}
+        </div>
+      `;
+
+      document.getElementById('caseDrawerBackdrop').classList.remove('hidden');
+      document.getElementById('caseDrawer').classList.remove('hidden');
+    }
+
+    function closeCaseDrawer() {
+      document.getElementById('caseDrawerBackdrop').classList.add('hidden');
+      document.getElementById('caseDrawer').classList.add('hidden');
+    }
+
+    function updateCaseStatus(id, status) {
+      const e = enquiries.find(x => x.id === id);
+      if (!e) return;
+      e.status = status;
+      e.notes.unshift({ ts: new Date().toISOString().slice(0, 16).replace('T', ' '), text: `Status updated to "${status}".` });
+      renderAdminTable();
+      openCaseDrawer(id);
+      showToast(`Status updated to ${status}`);
+    }
+
+    function addCaseNote(id) {
+      const text = document.getElementById('newNoteInput').value.trim();
+      if (!text) return;
+      const e = enquiries.find(x => x.id === id);
+      if (!e) return;
+      e.notes.unshift({ ts: new Date().toISOString().slice(0, 16).replace('T', ' '), text });
+      openCaseDrawer(id);
+      showToast('Note added');
+    }
+
+    function saveCaseQuotation(id) {
+      const e = enquiries.find(x => x.id === id);
+      const amount = document.getElementById('qAmount').value.trim();
+      if (!e || !amount) { showToast('Enter quotation amount.'); return; }
+      e.quotation = {
+        hospital: document.getElementById('qHospital').value.trim() || 'Partner Hospital',
+        currency: document.getElementById('qCurrency').value,
+        amount,
+        inclusions: document.getElementById('qInclusions').value.trim() || 'Procedure & standard inpatient stay',
+        exclusions: document.getElementById('qExclusions').value.trim() || 'Flights, visa & extended stay',
+        validity: document.getElementById('qValidity').value || '2027-02-15'
+      };
+      e.status = 'Quotation Received';
+      e.notes.unshift({ ts: new Date().toISOString().slice(0, 16).replace('T', ' '), text: `Hospital quotation recorded from ${e.quotation.hospital} (${amount} ${e.quotation.currency}).` });
+      renderAdminTable();
+      openCaseDrawer(id);
+      showToast('Quotation saved');
+    }
+
+    // Toast Notification
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    // Init
+    document.addEventListener('DOMContentLoaded', () => {
+      renderTreatments();
+      renderHospitals();
+      renderFaqs();
+      updateCostEstimator();
+      renderAdminTable();
+    });
+  </script>
+</body>
+</html>
